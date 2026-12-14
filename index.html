@@ -1,339 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071321">
-  <meta name="description" content="Portfólio profissional de Fernando Sato — tecnologia, desenvolvimento, automação e inteligência artificial.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fernando Sato — FTS Creative Technology Studio</title>
+  <meta name="description" content="Fernando Tadashi Sato — desenvolvedor multidisciplinar e designer gráfico em São Paulo. Tecnologia que ganha forma. Criatividade que gera soluções.">
+  <meta name="theme-color" content="#02030a">
+  <link rel="icon" type="image/svg+xml" href="assets/fts-logo-gold.svg">
+  <link rel="stylesheet" href="css/style.css">
 
-  <title>Fernando Sato | Digital Portfolio</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
-  <link rel="modulepreload" href="script.js">
-
-  <link rel="stylesheet" href="style.css">
-
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-      }
-    }
-  </script>
-
-  <script type="module" src="script.js"></script>
+  <style>
+    .hero__actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn--ghost{color:var(--text);background:rgba(25,229,255,.06);border:1px solid rgba(25,229,255,.45);box-shadow:none}
+    .btn--ghost:hover{background:rgba(25,229,255,.14);box-shadow:0 12px 38px rgba(25,229,255,.18)}
+    .sobre{position:relative;z-index:1;color:var(--text);background:linear-gradient(to bottom,rgba(2,3,10,0),rgba(2,3,10,.88) 180px,rgba(2,3,10,.94));}
+    .sobre::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 42% at 82% 8%,rgba(155,77,255,.14),transparent 62%),radial-gradient(58% 36% at 12% 34%,rgba(25,229,255,.10),transparent 64%)}
+    .sobre__inner{position:relative;max-width:980px;margin:0 auto;padding:clamp(88px,14vh,150px) clamp(20px,5vw,64px) 72px;font-family:'Sora',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+    .sobre .marca{font-size:.72rem;font-weight:600;letter-spacing:.34em;color:var(--cyan);text-transform:uppercase}
+    .sobre .marca::after{content:'';display:block;width:72px;height:2px;margin-top:18px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold));box-shadow:0 0 18px rgba(25,229,255,.35)}
+    .sobre h2{font-size:clamp(2.2rem,5vw,4rem);font-weight:300;letter-spacing:-.025em;margin:28px 0 10px;line-height:1.08;color:#fff}
+    .sobre .sub{font-size:.95rem;font-weight:300;color:var(--muted)}
+    .sobre .slogan{font-size:clamp(1.15rem,2.4vw,1.55rem);font-weight:300;line-height:1.45;margin:38px 0 30px;max-width:34ch;color:#dbe7ff}
+    .sobre .slogan::first-letter{color:var(--gold)}
+    .sobre p{font-size:1rem;font-weight:300;line-height:1.75;margin:0 0 18px;max-width:72ch;color:var(--muted)}
+    .entradas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:52px 0 56px;scroll-margin-top:110px}
+    .entrada{position:relative;display:block;overflow:hidden;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:18px;padding:30px;background:linear-gradient(145deg,rgba(31,123,255,.10),rgba(155,77,255,.06) 55%,rgba(255,210,31,.05));-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);transition:border-color .25s,transform .25s,box-shadow .25s,background .25s}
+    .entrada::before{content:'';position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--gold));opacity:.75}
+    .entrada:hover{border-color:rgba(25,229,255,.55);transform:translateY(-3px);box-shadow:0 18px 48px rgba(0,0,0,.38),0 0 28px rgba(25,229,255,.12)}
+    .entrada h3{font-size:.78rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#fff;margin:0 0 14px}
+    .entrada p{font-size:.95rem;line-height:1.65;margin:0;color:var(--muted)}
+    .entrada .seta{font-size:.86rem;font-weight:600;color:var(--cyan);margin-top:22px;display:block}
+    .rodape{border-top:1px solid var(--line);padding-top:26px;font-size:.86rem;color:var(--muted);display:flex;gap:24px;flex-wrap:wrap;scroll-margin-top:110px}
+    .rodape a{color:var(--muted);text-decoration:none;transition:color .2s}
+    .rodape a:hover{color:var(--text)}
+    #sobre{scroll-margin-top:84px}
+    @media(max-width:860px){.hero__actions{justify-content:center}}
+    @media(max-width:900px){.entradas{grid-template-columns:1fr}} @media(max-width:640px){.sobre__inner{padding-top:76px}.entrada{padding:26px}}
+  </style>
 </head>
-
 <body>
-  <div id="vfx-background" aria-hidden="true">
-    <canvas id="three-canvas"></canvas>
-    <div class="ambient-glow"></div>
-    <div class="scanlines"></div>
-  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
 
-  <canvas id="vfx-trail" aria-hidden="true"></canvas>
-
-  <canvas id="fairy-canvas" aria-hidden="true"></canvas>
-
-  <header class="site-header">
-    <a href="#home" class="brand magnetic" aria-label="Voltar ao início">
-      <span class="brand-symbol">FS</span>
-      <span class="brand-name">PORTFÓLIO<span>.</span></span>
+  <header class="nav" id="topo">
+    <a class="nav__brand" href="#inicio" aria-label="FTS — início">
+      <svg viewBox="7880 8310 13740 4350" width="64" height="20" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#C99A33"/><stop offset=".28" stop-color="#FFE600"/>
+            <stop offset=".55" stop-color="#C99A3A"/><stop offset=".8" stop-color="#FFE600"/><stop offset="1" stop-color="#C8973A"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#gold)" d="M14440.26 8357.88c-1097.68,0 -2255.36,0 -3353.04,0 -567.15,-7.01 -1112.93,279.84 -1476.32,791.49 -562.14,1127.43 -1123.85,2305.29 -1685.35,3507.13l1496.3 -850.37c380.85,-659.65 612.1,-1351.35 992.95,-2011 224.72,-372.3 607.21,-554.4 961.57,-537.69l2212.52 0 851.37 -899.56zm-1053.03 1588.37c-850.74,0 -1701.47,0 -2552.21,0 -522.2,32.52 -693.19,690.38 -808.85,863.82l2638.59 0 722.47 -863.82zm4642.28 -1588.37l-3276.61 0 -845.29 899.56 1156.54 0 -1565.43 3313.04c364.02,37.63 767.35,-74.13 1230.24,-412.18 462.38,-960.28 934.62,-1940.31 1397.14,-2900.86l978.09 0 925.32 -899.56zm3563.88 0c-954.08,0 -1908.16,0 -2862.24,0 -190.06,0 -471.39,96.58 -652.56,246.81 -226.52,217.58 -453.04,435.17 -679.56,652.75 -287.77,261.02 -310.36,801.14 -191.79,1041.99 176.28,358.06 482.85,494.3 916.09,503.88 569.32,0 1138.64,0 1707.96,0 621.79,110.72 409.51,820.56 -150.34,831.41l-3047.03 0 -811.66 931.78c1336.34,0 2672.69,0 4009.03,0 964.31,-12.01 1445,-1009.14 1418.01,-1371.62 -21.38,-287.2 4.79,-1252.68 -1418.01,-1260.24 -452.42,0 -904.83,0 -1357.25,0 -278.33,-37.74 -288.29,-250.59 -235.03,-366.9 49.92,-109.04 233.42,-310.3 520.09,-310.3l2076.73 0 757.56 -899.56 0 0z"/>
+      </svg>
     </a>
-
-    <nav class="main-nav" aria-label="Navegação principal">
-      <a href="#home" class="nav-link active">Home</a>
-      <a href="#about" class="nav-link">Sobre</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#projects" class="nav-link">Projetos</a>
-      <a href="#contact" class="nav-link">Contato</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+    <nav class="nav__menu" id="menu" aria-label="Principal">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre mim</a>
+      <a href="dev/">Dev</a>
+      <a href="design/">Design</a>
+      <a href="https://pandrix.itch.io/">Games</a>
+      <a class="nav__cta" href="#contato">Contato</a>
     </nav>
-
-    <a href="#contact" class="header-action magnetic">Vamos conversar <span>↗</span></a>
   </header>
 
   <main>
-    <section id="home" class="hero section-container">
-      <div class="hero-content reveal">
-        <div class="status-label">
-          <span class="status-indicator"></span>
-          TECNOLOGIA · CRIATIVIDADE · INOVAÇÃO
-        </div>
+    <section class="hero" id="inicio">
+      <div class="wisteria" aria-hidden="true">
+        <img class="wisteria__glow" src="assets/glicineas.svg" alt="" width="1200" height="725">
+        <img class="wisteria__img"  src="assets/glicineas.svg" alt="" width="1200" height="725">
+      </div>
 
-        <p class="hero-eyebrow">DESENVOLVEDOR MULTIDISCIPLINAR</p>
+      <img class="fx-fallback" src="assets/fts-logo-gold.svg" alt="FTS" width="520" height="546">
 
+      <div class="hero__copy">
         <h1>
-          Fernando
-          <span class="gradient-text">Sato.</span>
+          <span class="line" style="--i:0">Inteligência que conecta.</span>
+          <span class="line" style="--i:1">Precisão que transforma.</span>
         </h1>
-
-        <h2>Transformando ideias em experiências digitais.</h2>
-
-        <p class="hero-description">
-          Desenvolvimento, automação, inteligência artificial e experiências
-          interativas. Explorando tecnologia para criar soluções eficientes.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#projects" class="button button-primary magnetic">
-            Explorar projetos <span>↗</span>
-          </a>
-
-          <a href="https://github.com/JaPandrix"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="button button-secondary magnetic">
-            GitHub <span>↗</span>
-          </a>
-        </div>
-
-        <div class="hero-meta">
-          <span>PYTHON</span>
-          <span>JAVASCRIPT</span>
-          <span>THREE.JS</span>
-          <span>AI / AUTOMATION</span>
+        <p class="hero__sub line" style="--i:2">Fernando Sato · Desenvolvedor multidisciplinar e designer gráfico em São Paulo.</p>
+        <div class="hero__actions line" style="--i:3">
+          <a class="btn" href="#sobre">Sobre mim</a>
+          <a class="btn btn--ghost" href="#portfolios">Dev, Design e Games</a>
         </div>
       </div>
 
-      <div class="hero-visual reveal">
-        <div class="floating-tag vfx-tag tag-one">
-          <svg class="tag-art" viewBox="0 0 260 168" role="img" aria-label="Pipeline de IA: rede neural processando dados da entrada à saída em tempo real" preserveAspectRatio="xMidYMid meet">
-            <defs><linearGradient id="ai-grad" x1="0" x2="1"><stop offset="0" stop-color="#65f5ff"/><stop offset="1" stop-color="#bd8aff"/></linearGradient></defs>
-            <g stroke="#65f5ff" stroke-opacity=".11" stroke-width=".8"><line x1="26" y1="30" x2="94" y2="22"/><line x1="26" y1="30" x2="94" y2="48"/><line x1="26" y1="30" x2="94" y2="74"/><line x1="26" y1="30" x2="94" y2="100"/><line x1="26" y1="30" x2="94" y2="126"/><line x1="26" y1="60" x2="94" y2="22"/><line x1="26" y1="60" x2="94" y2="48"/><line x1="26" y1="60" x2="94" y2="74"/><line x1="26" y1="60" x2="94" y2="100"/><line x1="26" y1="60" x2="94" y2="126"/><line x1="26" y1="90" x2="94" y2="22"/><line x1="26" y1="90" x2="94" y2="48"/><line x1="26" y1="90" x2="94" y2="74"/><line x1="26" y1="90" x2="94" y2="100"/><line x1="26" y1="90" x2="94" y2="126"/><line x1="26" y1="120" x2="94" y2="22"/><line x1="26" y1="120" x2="94" y2="48"/><line x1="26" y1="120" x2="94" y2="74"/><line x1="26" y1="120" x2="94" y2="100"/><line x1="26" y1="120" x2="94" y2="126"/><line x1="94" y1="22" x2="166" y2="22"/><line x1="94" y1="22" x2="166" y2="48"/><line x1="94" y1="22" x2="166" y2="74"/><line x1="94" y1="22" x2="166" y2="100"/><line x1="94" y1="22" x2="166" y2="126"/><line x1="94" y1="48" x2="166" y2="22"/><line x1="94" y1="48" x2="166" y2="48"/><line x1="94" y1="48" x2="166" y2="74"/><line x1="94" y1="48" x2="166" y2="100"/><line x1="94" y1="48" x2="166" y2="126"/><line x1="94" y1="74" x2="166" y2="22"/><line x1="94" y1="74" x2="166" y2="48"/><line x1="94" y1="74" x2="166" y2="74"/><line x1="94" y1="74" x2="166" y2="100"/><line x1="94" y1="74" x2="166" y2="126"/><line x1="94" y1="100" x2="166" y2="22"/><line x1="94" y1="100" x2="166" y2="48"/><line x1="94" y1="100" x2="166" y2="74"/><line x1="94" y1="100" x2="166" y2="100"/><line x1="94" y1="100" x2="166" y2="126"/><line x1="94" y1="126" x2="166" y2="22"/><line x1="94" y1="126" x2="166" y2="48"/><line x1="94" y1="126" x2="166" y2="74"/><line x1="94" y1="126" x2="166" y2="100"/><line x1="94" y1="126" x2="166" y2="126"/><line x1="166" y1="22" x2="234" y2="42"/><line x1="166" y1="22" x2="234" y2="75"/><line x1="166" y1="22" x2="234" y2="108"/><line x1="166" y1="48" x2="234" y2="42"/><line x1="166" y1="48" x2="234" y2="75"/><line x1="166" y1="48" x2="234" y2="108"/><line x1="166" y1="74" x2="234" y2="42"/><line x1="166" y1="74" x2="234" y2="75"/><line x1="166" y1="74" x2="234" y2="108"/><line x1="166" y1="100" x2="234" y2="42"/><line x1="166" y1="100" x2="234" y2="75"/><line x1="166" y1="100" x2="234" y2="108"/><line x1="166" y1="126" x2="234" y2="42"/><line x1="166" y1="126" x2="234" y2="75"/><line x1="166" y1="126" x2="234" y2="108"/></g>
-            <g fill="none" stroke="url(#ai-grad)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="ai-flow" d="M26 60 L94 48 L166 74 L234 75" style="animation-delay:0.0s"/><path class="ai-flow" d="M26 90 L94 100 L166 48 L234 42" style="animation-delay:0.6s"/><path class="ai-flow" d="M26 30 L94 74 L166 126 L234 108" style="animation-delay:1.2s"/><path class="ai-flow" d="M26 120 L94 22 L166 100 L234 75" style="animation-delay:1.7999999999999998s"/></g>
-            <circle class="ai-node" cx="26" cy="30" r="4.5" fill="#65f5ff" style="animation-delay:0.0s"/><circle class="ai-node" cx="26" cy="60" r="4.5" fill="#65f5ff" style="animation-delay:0.07s"/><circle class="ai-node" cx="26" cy="90" r="4.5" fill="#65f5ff" style="animation-delay:0.14s"/><circle class="ai-node" cx="26" cy="120" r="4.5" fill="#65f5ff" style="animation-delay:0.21s"/><circle class="ai-node" cx="94" cy="22" r="4.5" fill="#55aaff" style="animation-delay:0.45s"/><circle class="ai-node" cx="94" cy="48" r="4.5" fill="#55aaff" style="animation-delay:0.52s"/><circle class="ai-node" cx="94" cy="74" r="4.5" fill="#55aaff" style="animation-delay:0.59s"/><circle class="ai-node" cx="94" cy="100" r="4.5" fill="#55aaff" style="animation-delay:0.66s"/><circle class="ai-node" cx="94" cy="126" r="4.5" fill="#55aaff" style="animation-delay:0.73s"/><circle class="ai-node" cx="166" cy="22" r="4.5" fill="#55aaff" style="animation-delay:0.9s"/><circle class="ai-node" cx="166" cy="48" r="4.5" fill="#55aaff" style="animation-delay:0.97s"/><circle class="ai-node" cx="166" cy="74" r="4.5" fill="#55aaff" style="animation-delay:1.04s"/><circle class="ai-node" cx="166" cy="100" r="4.5" fill="#55aaff" style="animation-delay:1.11s"/><circle class="ai-node" cx="166" cy="126" r="4.5" fill="#55aaff" style="animation-delay:1.18s"/><circle class="ai-node" cx="234" cy="42" r="4.5" fill="#bd8aff" style="animation-delay:1.35s"/><circle class="ai-node" cx="234" cy="75" r="4.5" fill="#bd8aff" style="animation-delay:1.42s"/><circle class="ai-node" cx="234" cy="108" r="4.5" fill="#bd8aff" style="animation-delay:1.49s"/>
-            <circle r="3" fill="#fff" opacity="0"><animateMotion dur="2.6s" begin="0.0s" repeatCount="indefinite" path="M26 60 L94 48 L166 74 L234 75"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="2.6s" begin="0.0s" repeatCount="indefinite"/></circle><circle r="3" fill="#fff" opacity="0"><animateMotion dur="2.6s" begin="0.65s" repeatCount="indefinite" path="M26 90 L94 100 L166 48 L234 42"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="2.6s" begin="0.65s" repeatCount="indefinite"/></circle><circle r="3" fill="#fff" opacity="0"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M26 30 L94 74 L166 126 L234 108"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="2.6s" begin="1.3s" repeatCount="indefinite"/></circle><circle r="3" fill="#fff" opacity="0"><animateMotion dur="2.6s" begin="1.9500000000000002s" repeatCount="indefinite" path="M26 120 L94 22 L166 100 L234 75"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="2.6s" begin="1.9500000000000002s" repeatCount="indefinite"/></circle>
-            <g font-family="Orbitron, sans-serif" font-size="6.5" letter-spacing="1" fill="#9fb8cc" text-anchor="middle">
-              <text x="26" y="142">INPUT</text><text x="130" y="142">HIDDEN LAYERS</text><text x="234" y="142">OUTPUT</text>
-            </g>
-            <g font-family="Orbitron, sans-serif" font-size="6.5" letter-spacing="1">
-              <circle class="ai-live" cx="26" cy="158" r="2.4" fill="#4dff9d"/>
-              <text x="34" y="160.5" fill="#c8faff">PIPELINE ATIVO</text>
-              <text x="234" y="160.5" fill="#bd8aff" text-anchor="end">INFERÊNCIA 12 ms</text>
-            </g>
-          </svg>
-          <span class="tag-label">AI &amp; AUTOMATION</span>
-        </div>
-        <div class="floating-tag vfx-tag tag-two">
-          <svg class="tag-art" id="cube3d" viewBox="0 0 260 168" role="img" aria-label="Cubo 3D em rotação em tempo real com órbita e eixos X, Y e Z" preserveAspectRatio="xMidYMid meet">
-            <defs><radialGradient id="c3d-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#bd8aff" stop-opacity=".5"/><stop offset="1" stop-color="#bd8aff" stop-opacity="0"/></radialGradient></defs>
-            <ellipse id="c3d-sh" cx="130" cy="128" rx="44" ry="7" fill="url(#c3d-shadow)"/>
-            <polyline id="c3d-ring-b" fill="none" stroke="#bd8aff" stroke-width="1" stroke-opacity=".25"/>
-            <g id="c3d-faces" stroke="none"></g>
-            <g id="c3d-edges" stroke="#65f5ff" stroke-linecap="round"></g>
-            <g id="c3d-verts" fill="#fff"></g>
-            <path id="c3d-ring-f" fill="none" stroke="#bd8aff" stroke-width="1.5" stroke-linecap="round"/>
-            <circle id="c3d-orb-g" r="5" fill="#bd8aff" opacity=".35"/>
-            <circle id="c3d-orb" r="2.6" fill="#fff"/>
-            <g stroke-width="1.3" stroke-linecap="round" font-family="Orbitron, sans-serif" font-size="6.5">
-              <line id="ax-x" stroke="#65f5ff"/><line id="ax-y" stroke="#4dff9d"/><line id="ax-z" stroke="#bd8aff"/>
-              <text id="ax-xt" fill="#65f5ff">X</text><text id="ax-yt" fill="#4dff9d">Y</text><text id="ax-zt" fill="#bd8aff">Z</text>
-            </g>
-            <g font-family="Orbitron, sans-serif" font-size="6.5" letter-spacing="1">
-              <circle class="ai-live" cx="26" cy="158" r="2.4" fill="#4dff9d"/>
-              <text x="34" y="160.5" fill="#c8faff">REAL-TIME 3D</text>
-              <text id="c3d-fps" x="234" y="160.5" fill="#bd8aff" text-anchor="end">60 FPS</text>
-            </g>
-          </svg>
-          <span class="tag-label">3D EXPERIENCE</span>
-        </div>
-      </div>
+      <a class="scroll-hint" href="#sobre" aria-label="Ir para Sobre mim"><span></span></a>
     </section>
 
-    <section id="about" class="content-section section-container">
-      <div class="section-heading reveal">
-        <span class="section-index">01 / SOBRE</span>
-        <h2>Perfil <span class="gradient-text">profissional</span></h2>
-        <p>Tecnologia aplicada à criatividade e à resolução de problemas.</p>
-      </div>
-
-      <div class="about-panel interactive-card reveal">
-        <div class="about-mark">FS<span>.</span></div>
-
-        <div class="about-copy">
-          <h3>Experiência multidisciplinar.</h3>
-          <p>
-            Profissional com formação em Análise e Desenvolvimento de Sistemas
-            e experiência em design gráfico, suporte técnico e ferramentas
-            digitais.
-          </p>
-          <p>
-            Interesse em desenvolvimento web, inteligência artificial,
-            automação, aplicações 3D e criação de soluções tecnológicas.
-          </p>
-
-          <div class="about-tags">
-            <span>Desenvolvimento</span>
-            <span>Automação</span>
-            <span>Inteligência Artificial</span>
-            <span>Design Digital</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="content-section section-container">
-      <div class="section-heading reveal">
-        <span class="section-index">02 / COMPETÊNCIAS</span>
-        <h2>Stack <span class="gradient-text">tecnológica</span></h2>
-        <p>Ferramentas e tecnologias utilizadas nos meus projetos.</p>
-      </div>
-
-      <div class="skills-grid">
-        <article class="skill-card interactive-card reveal">
-          <span class="skill-number">01</span>
-          <div class="skill-icon">⌘</div>
-          <h3>Desenvolvimento</h3>
-          <p>Python, JavaScript, HTML, CSS, Node.js e PowerShell.</p>
-          <div class="skill-line"></div>
-        </article>
-
-        <article class="skill-card interactive-card reveal">
-          <span class="skill-number">02</span>
-          <div class="skill-icon">◇</div>
-          <h3>3D & Game Dev</h3>
-          <p>Three.js, Blender, Unity, Construct 3 e SketchUp.</p>
-          <div class="skill-line"></div>
-        </article>
-
-        <article class="skill-card interactive-card reveal">
-          <span class="skill-number">03</span>
-          <div class="skill-icon">◎</div>
-          <h3>Inteligência Artificial</h3>
-          <p>Ollama, modelos locais, agentes de IA e automação.</p>
-          <div class="skill-line"></div>
-        </article>
-
-        <article class="skill-card interactive-card reveal">
-          <span class="skill-number">04</span>
-          <div class="skill-icon">▣</div>
-          <h3>Suporte & Sistemas</h3>
-          <p>Windows, diagnóstico técnico, manutenção e scripts.</p>
-          <div class="skill-line"></div>
-        </article>
-
-        <article class="skill-card interactive-card reveal">
-          <span class="skill-number">05</span>
-          <div class="skill-icon">✳</div>
-          <h3>Design Digital</h3>
-          <p>Design gráfico, identidade visual e comunicação visual.</p>
-          <div class="skill-line"></div>
-        </article>
-
-        <article class="skill-card interactive-card reveal">
-          <span class="skill-number">06</span>
-          <div class="skill-icon">⌬</div>
-          <h3>Ferramentas</h3>
-          <p>Git, GitHub, VS Code, Azure e ferramentas de produtividade.</p>
-          <div class="skill-line"></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="projects" class="content-section section-container">
-      <div class="section-heading reveal">
-        <span class="section-index">03 / PORTFÓLIO</span>
-        <h2>Projetos em <span class="gradient-text">destaque</span></h2>
-        <p>Experimentos, aplicações e soluções desenvolvidas.</p>
-      </div>
-
-      <div class="projects-grid">
-        <article class="project-card interactive-card reveal">
-          <div class="project-visual project-visual-ai">
-            <span class="project-visual-label">LOCAL AI</span>
-            <div class="project-orb"></div>
-          </div>
-          <div class="project-info">
-            <span class="project-category">INTELIGÊNCIA ARTIFICIAL</span>
-            <h3>Local AI & Automation</h3>
-            <p>Exploração de modelos locais, agentes e automações inteligentes.</p>
-            <div class="project-footer">
-              <span>Ollama · Python</span>
-              <span class="project-arrow">↗</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card interactive-card reveal">
-          <div class="project-visual project-visual-3d">
-            <span class="project-visual-label">3D WEB</span>
-            <div class="project-wireframe"></div>
-          </div>
-          <div class="project-info">
-            <span class="project-category">DESENVOLVIMENTO WEB</span>
-            <h3>Experiências Three.js</h3>
-            <p>Interfaces 3D, visualizações interativas e experiências web.</p>
-            <div class="project-footer">
-              <span>Three.js · JavaScript</span>
-              <span class="project-arrow">↗</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card interactive-card reveal">
-          <div class="project-visual project-visual-game">
-            <span class="project-visual-label">GAME DEVELOPMENT</span>
-            <div class="game-symbol">✦</div>
-          </div>
-          <div class="project-info">
-            <span class="project-category">DESENVOLVIMENTO DE JOGOS</span>
-            <h3>Game Development</h3>
-            <p>Projetos interativos, mecânicas de jogo e experiências visuais.</p>
-            <div class="project-footer">
-              <span>Unity · Construct 3</span>
-              <span class="project-arrow">↗</span>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="projects-more reveal">
-        <a href="https://github.com/JaPandrix"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="button button-secondary magnetic">
-          Ver repositórios no GitHub <span>↗</span>
-        </a>
-      </div>
-    </section>
-
-    <section id="contact" class="content-section section-container">
-      <div class="contact-panel interactive-card reveal">
-        <span class="section-index">04 / CONTATO</span>
-        <h2>Vamos criar algo <span class="gradient-text">inovador?</span></h2>
-        <p>
-          Acesse meus projetos e acompanhe meu trabalho em tecnologia,
-          desenvolvimento e inovação.
-        </p>
-
-        <div class="contact-actions">
-          <a href="https://github.com/JaPandrix"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="button button-primary magnetic">
-            GitHub <span>↗</span>
+    <section class="sobre" id="sobre">
+      <div class="sobre__inner">
+        <div class="marca">FTS — Creative Technology Studio</div>
+        <h2>Fernando Sato</h2>
+        <div class="sub">Desenvolvedor multidisciplinar · Designer gráfico · São Paulo, Brasil</div>
+        <div class="slogan">“Tecnologia que ganha forma. Criatividade que gera soluções.”</div>
+        <p>Sou Fernando Tadashi Sato, formado em Análise e Desenvolvimento de Sistemas, com experiência em design gráfico, suporte técnico e ferramentas digitais. Trabalho na interseção entre tecnologia e criação: desenvolvimento de software e jogos, automação com inteligência artificial, experiências interativas em 3D e comunicação visual completa — do conceito à arte final.</p>
+        <p>Atualmente estudo desenvolvimento de games com Unity e C# e programação Java, e construo projetos que unem código, design e IA.</p>
+        <nav class="entradas" id="portfolios" aria-label="Portfólios">
+          <a class="entrada" href="dev/">
+            <h3>Dev</h3>
+            <p>Desenvolvimento, automação, IA, experiências Three.js e jogos. Python, JavaScript, C#, Java, Unity.</p>
+            <span class="seta">Ver portfólio dev →</span>
           </a>
-
-          <a href="https://www.linkedin.com/in/satofe-ai"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="button button-secondary magnetic">
-            LinkedIn <span>↗</span>
+          <a class="entrada" href="design/">
+            <h3>Design</h3>
+            <p>Comunicação visual: fachadas, vitrines, embalagens, PDVs, impressos, prototipagem e visualização 3D.</p>
+            <span class="seta">Ver portfólio de design →</span>
           </a>
-        </div>
+          <a class="entrada" href="https://pandrix.itch.io/">
+            <h3>Games</h3>
+            <p>Jogos publicados e experimentos jogáveis: NeonPop, Lunar Lander, Elevator, City Connection, Rally X-Neon e PongUltimate.</p>
+            <span class="seta">Jogar no itch.io →</span>
+          </a>
+        </nav>
+        <footer class="rodape" id="contato">
+          <a href="https://github.com/ftscts">GitHub</a>
+          <a href="https://www.linkedin.com/in/satofe-ai">LinkedIn</a>
+          <a href="https://pandrix.itch.io/">Jogos no itch.io</a>
+        </footer>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <span>© <span id="current-year"></span> Fernando Sato</span>
-    <span>DESIGNED WITH TECHNOLOGY & CREATIVITY</span>
-    <a href="#home">VOLTAR AO TOPO ↑</a>
-  </footer>
+  <script src="js/fts-hero.js" defer></script>
 </body>
 </html>

@@ -1,10 +1,11 @@
-# Portfolio — atualização AI & Automation / 3D Experience
+# FTS — Creative Technology Studio
 
-Alterações:
-- index.html: 2 SVGs (`.tag-art`) substituídos por cenas maiores (260x168).
-  - AI & Automation: rede neural com pulsos de dados, nós sequenciais, status "PIPELINE ATIVO".
-  - 3D Experience: cubo 3D real (projeção em perspectiva), órbita, gizmo XYZ, FPS medido.
-- style.css: bloco final "Tags AI & 3D" (sem borda/fundo, largura 300px, animações CSS).
-- script.js: bloco final "3D EXPERIENCE" (pausa fora da tela/aba oculta; respeita reduced-motion).
+Portfólio de Fernando Tadashi Sato.
 
-Uso: substitua os 3 arquivos no projeto e recarregue (Ctrl+F5).
+- Home / Sobre mim: https://ftscts.github.io/
+- Dev: https://ftscts.github.io/dev/
+- Design: https://ftscts.github.io/design/
+- Games: https://pandrix.itch.io/
+
+> Inteligência que conecta. Precisão que transforma.
+> Tecnologia que ganha forma. Criatividade que gera soluções.
