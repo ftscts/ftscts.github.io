@@ -64,6 +64,21 @@
     });
   });
 
+
+  document.querySelectorAll("[data-sketchfab-embed]").forEach((viewer) => {
+    const button = viewer.querySelector(".sketchfab-load");
+    if (!button) return;
+    button.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://sketchfab.com/models/${viewer.dataset.sketchfabEmbed}/embed?autostart=1&ui_theme=dark&ui_infos=0&ui_watermark=0`;
+      iframe.title = `Modelo 3D ${viewer.dataset.title || ""} no Sketchfab`;
+      iframe.loading = "lazy";
+      iframe.allow = "autoplay; fullscreen; xr-spatial-tracking";
+      iframe.allowFullscreen = true;
+      viewer.replaceChildren(iframe);
+    }, { once: true });
+  });
+
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = String(new Date().getFullYear());
 })();
