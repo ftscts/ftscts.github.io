@@ -86,7 +86,7 @@ let mx=0,my=0,tx=0,ty=0;
 addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1});
 const clk=new THREE.Clock();
 let lastFrame=0;function loop(now=0){
-  requestAnimationFrame(loop);if(document.hidden||scrollY>innerHeight*1.15||now-lastFrame<33)return;lastFrame=now;
+  requestAnimationFrame(loop);const fade=Math.max(0,1-scrollY/(innerHeight*.55));cv.style.opacity=fade;cv.style.visibility=fade<=0?'hidden':'visible';if(document.hidden||fade<=0||now-lastFrame<33)return;lastFrame=now;
   const dt=clk.getDelta(),t=clk.elapsedTime*(reduce?.3:1);
   uni.uTime.value=t;
   const rv=Math.min(1,clk.elapsedTime/3.2);uni.uReveal.value=1-Math.pow(1-rv,3);
