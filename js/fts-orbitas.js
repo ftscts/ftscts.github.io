@@ -68,12 +68,12 @@ const lm=new THREE.ShaderMaterial({transparent:false,side:THREE.DoubleSide,
   float pulse=.92+.08*sin(uTime*1.6);
   vec3 col=c.rgb*pulse*(.85+.15*uReveal)+vec3(1.,.93,.65)*sh;
   gl_FragColor=vec4(col*uReveal,1.);}`});
-const logo=new THREE.Mesh(new THREE.PlaneGeometry(1,1),lm);logo.visible=false;G.add(logo);
+const logo=new THREE.Mesh(new THREE.PlaneGeometry(1,1),lm);G.add(logo);
 // brilho dourado atrás do logo
 const glow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
  uniforms:{uTime:uni.uTime,uReveal:uni.uReveal},vertexShader:`varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`uniform float uTime,uReveal;varying vec2 vU;void main(){vec2 d=(vU-.5)*vec2(1.,1.9);float g=exp(-dot(d,d)*7.);gl_FragColor=vec4(vec3(1.,.72,.12)*g*.22*(.8+.2*sin(uTime*1.3))*uReveal,1.);}`}));
-glow.position.z=-.3;glow.visible=false;G.add(glow);
+glow.position.z=-.3;G.add(glow);
 new THREE.TextureLoader().load('assets/fts-letters.png',t=>{t.minFilter=THREE.LinearFilter;t.anisotropy=4;lm.uniforms.uTex.value=t;
   const ar=t.image.width/t.image.height,w=4.9;logo.scale.set(w,w/ar,1);glow.scale.set(w*1.9,w/ar*3.2,1);ready=true});
 let ready=false;
