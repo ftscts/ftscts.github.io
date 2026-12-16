@@ -127,8 +127,10 @@ a { color: inherit; }
   .nav.is-open .nav__menu { opacity: 1; visibility: visible; transform: none; }
   .nav__menu a { padding: 12px 14px; }
   .nav__menu .nav__cta { text-align: center; margin-top: 6px; }
-  .hero { grid-template-columns: 1fr; align-content: end; text-align: center; padding-top: 96px; }
-  .hero__copy { grid-column: 1; padding-left: 0; }
+  .hero { grid-template-columns: 1fr; align-content: end; text-align: center; padding-top: 96px; padding-bottom: 48px; }
+  .hero__copy { grid-column: 1; padding-left: 0; margin-top: min(38svh, 340px); }
+  .hero h1 { font-size: clamp(1.55rem, 7vw, 2.15rem); }
+  .no-webgl .fx-fallback { left: 50%; top: 15%; width: min(76vw, 420px); transform: translateX(-50%); }
   .hero h1 .line { white-space: normal; display: block; }
   .hero__sub { margin-inline: auto; }
   .wisteria { width: 96vw; opacity: .9; }
