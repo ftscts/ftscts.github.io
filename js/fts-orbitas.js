@@ -78,7 +78,7 @@ new THREE.TextureLoader().load('assets/fts-letters.png',t=>{t.minFilter=THREE.Li
   const ar=t.image.width/t.image.height,w=4.9;logo.scale.set(w,w/ar,1);glow.scale.set(w*1.9,w/ar*3.2,1);ready=true});
 let ready=false;
 
-function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const mobile=w<=860;G.position.set(mobile?0:-2.35,mobile?2.85:0,0);G.scale.setScalar(mobile?.80:.92);
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const mobile=w<=860;G.position.set(mobile?-1.05:-2.35,mobile?3.35:0,0);G.scale.setScalar(mobile?.88:.92);
   cam.position.z=Math.max(8.2,8.2*(1.55/Math.min(cam.aspect,1.55)));cam.updateProjectionMatrix();
   uni.uPx.value=h*R.getPixelRatio()/ (2*Math.tan(cam.fov*Math.PI/360))*.5}
 addEventListener('resize',resize);resize();
