@@ -55,7 +55,7 @@ function ring(col,rot,dir,a,b){
   const outer=new THREE.Object3D();outer.rotation.z=rot;outer.add(inner);G.add(outer);
   return inner;
 }
-const red=ring(0xff2a1a,.5,1,3.5,1.25), blue=ring(0x1ab8ff,-.5,-1,3.5,1.25);
+const red=ring(0xff2a1a,.5,-1,3.5,1.25), blue=ring(0x1ab8ff,-.5,-1,3.5,1.25);
 
 // logotipo
 const lm=new THREE.ShaderMaterial({transparent:false,side:THREE.DoubleSide,
