@@ -1192,3 +1192,8 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .ai-node, .ai-flow, .ai-live { animation: none; }
 }
+
+/* Failsafe: conteúdo aparece mesmo se o módulo/CDN atrasar. */
+.reveal{animation:dev-failsafe-reveal .8s ease 2.5s forwards}
+@keyframes dev-failsafe-reveal{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}}

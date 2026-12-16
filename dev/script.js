@@ -233,7 +233,7 @@ function startTrail() {
 function resizeTrail() {
   if (!trailCanvas || !trailContext) return;
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
 
   trailCanvas.width = Math.round(window.innerWidth * dpr);
   trailCanvas.height = Math.round(window.innerHeight * dpr);
@@ -586,7 +586,7 @@ function renderFairy(now, dt) {
 
 if (fairyCtx && !isTouchDevice && !prefersReducedMotion) {
   function resizeFairy() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
 
     fairyCanvas.width = Math.round(window.innerWidth * dpr);
     fairyCanvas.height = Math.round(window.innerHeight * dpr);
