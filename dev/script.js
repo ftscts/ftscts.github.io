@@ -898,6 +898,8 @@ console.info("[Portfolio] Interface holográfica inicializada.");
     cancelAnimationFrame(raf);
     if (visible && !document.hidden) { last = performance.now(); frames = 0; raf = requestAnimationFrame(loop); }
   };
+  draw(1200);
+  toggle();
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; toggle(); }).observe(svg);
   document.addEventListener("visibilitychange", toggle);
 })();

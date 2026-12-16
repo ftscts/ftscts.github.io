@@ -1198,4 +1198,4 @@ a:focus-visible {
 @keyframes dev-failsafe-reveal{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}}
 
-.brand-logo{display:inline-flex;align-items:center;line-height:0}.brand-logo img{display:block;width:72px;height:auto;max-height:28px;object-fit:contain}
+.brand-logo{display:inline-flex;align-items:center;line-height:0}.brand-logo img{display:block;width:96px;height:auto;max-height:34px;object-fit:contain}
