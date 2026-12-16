@@ -24,6 +24,7 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
 
 #fx { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+#logo-rings { position: fixed; inset: 0; display: block; z-index: 2; pointer-events: none; mix-blend-mode: screen; }
 
 /* ---------- Menu ---------- */
 .nav {
