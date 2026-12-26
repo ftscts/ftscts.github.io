@@ -78,7 +78,7 @@ new THREE.TextureLoader().load('assets/fts-letters.png',t=>{t.minFilter=THREE.Li
   const ar=t.image.width/t.image.height,w=2.9;logo.scale.set(w,w/ar,1);glow.scale.set(w*1.9,w/ar*3.2,1);ready=true});
 let ready=false;
 
-function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const mobile=w<=860;const pad=Math.min(88,Math.max(20,w*.05)),copyLeft=w/2+Math.min(72,w*.04),cx=(pad+copyLeft)/2-w*.045,halfH=Math.tan(cam.fov*Math.PI/360)*Math.max(8.2,8.2*(1.55/Math.min(w/h,1.55))),halfW=halfH*(w/h);G.position.set(mobile?-1.05:(cx/w*2-1)*halfW,mobile?3.35:0.15,0);G.scale.setScalar(mobile?.88:.92);
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const mobile=w<=860;const pad=Math.min(88,Math.max(20,w*.05)),copyLeft=w/2+Math.min(72,w*.04),cx=(pad+copyLeft)/2-w*.045,halfH=Math.tan(cam.fov*Math.PI/360)*Math.max(8.2,8.2*(1.55/Math.min(w/h,1.55))),halfW=halfH*(w/h);G.position.set(mobile?-1.05:(cx/w*2-1)*halfW,mobile?3.35:0.55,0);G.scale.setScalar(mobile?.88:.92);
   cam.position.z=Math.max(8.2,8.2*(1.55/Math.min(cam.aspect,1.55)));cam.updateProjectionMatrix();
   uni.uPx.value=h*R.getPixelRatio()/ (2*Math.tan(cam.fov*Math.PI/360))*.5}
 addEventListener('resize',resize);resize();
