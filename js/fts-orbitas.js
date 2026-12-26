@@ -55,43 +55,6 @@ function ring(col,rot,dir,a,b){
   const outer=new THREE.Object3D();outer.rotation.z=rot;outer.add(inner);G.add(outer);
   return inner;
 }
-// onda de choque de partículas (ciano, expande do centro e dissolve)
-const sv=`
-attribute float aT;attribute float aS;attribute float aK;attribute float aP;
-uniform float uTime,uPx,uReveal;
-varying float vB;varying float vK;
-void main(){
-  float cyc=fract(uTime*.16+aP);
-  float r=mix(.35,3.4,pow(cyc,.72));
-  float wob=1.+.05*sin(aT*7.+uTime*2.)+.03*sin(aT*13.-uTime*3.);
-  vec2 p=vec2(cos(aT),sin(aT)*.62)*r*wob;
-  vec3 pos=vec3(p,-.15);
-  float fade=(1.-cyc)*(1.-cyc)*smoothstep(0.,.08,cyc);
-  float tw=.6+.4*sin(uTime*(2.+aK*5.)+aK*60.);
-  vB=fade*tw*uReveal;vK=aK;
-  vec4 mv=modelViewMatrix*vec4(pos,1.);
-  gl_PointSize=aS*uPx*(1.+cyc*1.6)/-mv.z;
-  gl_Position=projectionMatrix*mv;
-}`;
-function shockwave(){
-  const N=innerWidth<=860?2600:4200,g=new THREE.BufferGeometry();
-  const T=new Float32Array(N),Sz=new Float32Array(N),K=new Float32Array(N),P=new Float32Array(N);
-  for(let i=0;i<N;i++){
-    T[i]=Math.random()*Math.PI*2;
-    Sz[i]=.02+Math.random()*.045;
-    K[i]=Math.random();
-    P[i]=i%2?0:.5;
-  }
-  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));
-  g.setAttribute('aT',new THREE.BufferAttribute(T,1));
-  g.setAttribute('aS',new THREE.BufferAttribute(Sz,1));
-  g.setAttribute('aK',new THREE.BufferAttribute(K,1));
-  g.setAttribute('aP',new THREE.BufferAttribute(P,1));
-  const m=new THREE.ShaderMaterial({vertexShader:sv,fragmentShader:pf,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-    uniforms:{...uni,uCol:{value:new THREE.Color(0x19e5ff)}}});
-  const pts=new THREE.Points(g,m);pts.frustumCulled=false;G.add(pts);
-}
-shockwave();
 const red=ring(0xff2a1a,.5,-1.8,2.625,0.9375), blue=ring(0x1ab8ff,-.5,-1,2.625,0.9375);
 
 // logotipo
