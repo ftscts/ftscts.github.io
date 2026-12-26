@@ -55,7 +55,7 @@ function ring(col,rot,dir,a,b){
   const outer=new THREE.Object3D();outer.rotation.z=rot;outer.add(inner);G.add(outer);
   return inner;
 }
-const red=ring(0xff2a1a,.5,-1.8,3.5,1.25), blue=ring(0x1ab8ff,-.5,-1,3.5,1.25);
+const red=ring(0xff2a1a,.5,-1.8,2.625,0.9375), blue=ring(0x1ab8ff,-.5,-1,2.625,0.9375);
 
 // logotipo
 const lm=new THREE.ShaderMaterial({transparent:false,side:THREE.DoubleSide,
@@ -78,7 +78,7 @@ new THREE.TextureLoader().load('assets/fts-letters.png',t=>{t.minFilter=THREE.Li
   const ar=t.image.width/t.image.height,w=3.675;logo.scale.set(w,w/ar,1);glow.scale.set(w*1.9,w/ar*3.2,1);ready=true});
 let ready=false;
 
-function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const mobile=w<=860;G.position.set(mobile?-1.05:-2.35,mobile?3.35:0,0);G.scale.setScalar(mobile?.88:.92);
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const mobile=w<=860;G.position.set(mobile?-1.05:-3.1,mobile?3.35:0.55,0);G.scale.setScalar(mobile?.88:.92);
   cam.position.z=Math.max(8.2,8.2*(1.55/Math.min(cam.aspect,1.55)));cam.updateProjectionMatrix();
   uni.uPx.value=h*R.getPixelRatio()/ (2*Math.tan(cam.fov*Math.PI/360))*.5}
 addEventListener('resize',resize);resize();
