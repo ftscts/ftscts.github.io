@@ -75,7 +75,7 @@ const glow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial(
  fragmentShader:`uniform float uTime,uReveal;varying vec2 vU;void main(){vec2 d=(vU-.5)*vec2(1.,1.9);float g=exp(-dot(d,d)*7.);gl_FragColor=vec4(vec3(1.,.72,.12)*g*.22*(.8+.2*sin(uTime*1.3))*uReveal,1.);}`}));
 glow.position.z=-.3;G.add(glow);
 new THREE.TextureLoader().load('assets/fts-letters.png',t=>{t.minFilter=THREE.LinearFilter;t.anisotropy=4;lm.uniforms.uTex.value=t;
-  const ar=t.image.width/t.image.height,w=4.9;logo.scale.set(w,w/ar,1);glow.scale.set(w*1.9,w/ar*3.2,1);ready=true});
+  const ar=t.image.width/t.image.height,w=3.675;logo.scale.set(w,w/ar,1);glow.scale.set(w*1.9,w/ar*3.2,1);ready=true});
 let ready=false;
 
 function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const mobile=w<=860;G.position.set(mobile?-1.05:-2.35,mobile?3.35:0,0);G.scale.setScalar(mobile?.88:.92);
